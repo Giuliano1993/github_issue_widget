@@ -527,6 +527,15 @@ export default class GithubIssueWidget extends HTMLElement {
         .then(result => {
             if (result.success) {
                 alert('Issue created successfully!');
+                this.shadowRoot.getElementById('githubIssueTitle').value = '';
+                this.shadowRoot.getElementById('githubIssueDescription').value = '';
+                this._selected.clear();
+                this.shadowRoot.querySelectorAll('.ms-option.selected').forEach(o => o.classList.remove('selected'));
+                this.shadowRoot.querySelectorAll('.ms-tag').forEach(t => t.remove());
+                this.shadowRoot.getElementById('ms-placeholder').style.display = '';
+                this.shadowRoot.getElementById('ms-sel-count').textContent = '0';
+                this.shadowRoot.getElementById('githubIssueCard').classList.remove('active');
+                if (this._closeDropdown) this._closeDropdown();
             } else {
                 alert('Failed to create issue.');
             }
